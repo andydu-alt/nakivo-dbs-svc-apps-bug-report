@@ -92,9 +92,9 @@
    DBs/Services/Apps · Sec/Mon · STORaaS/BKaaS · Internal systems · Core (repo & storage) · Core (general) · FLB/Share */
 const PRODUCT = "DBs/Services/Apps";
 
-const WEEKS = ["W43", "W44", "W45", "W46"];
+const WEEKS = ["W44", "W45", "W46", "W47"];
 const COLORS = {Open:"#d6443c",Resolved:"#e0a106",Closed:"#1f9d57"};
-const bugStageReleased = {"Open": [11, 8, 17, 20], "Resolved": [10, 6, 8, 7], "Closed": [300, 308, 309, 313]};
+const bugStageReleased = {"Open": [8, 17, 20, 29], "Resolved": [6, 8, 7, 7], "Closed": [308, 309, 313, 318]};
 const bugStageFeature  = {"Open": [0, 0, 0, 0], "Resolved": [2, 2, 2, 2], "Closed": [115, 115, 115, 115]};
 
 /* Priority: P1 = blocks users / some test cases · P2 = critical · P3 = mostly UI */
@@ -104,12 +104,168 @@ const PRIO = { P1:{label:"Blocks users",rank:1}, P2:{label:"Critical",rank:2}, P
    [key, summary, priority, type(regression|feature), status, ageDays, linkedSupportTickets, weight, severity, assignee] */
 const BUGS = [
   [
+    "NJM-216284",
+    "[MSSQL][Recovery] Recovery is blocked with \"Target host is a secondary replica\" when the target instance is secondary for only one of its AGs",
+    "P3",
+    "regression",
+    "Open",
+    3,
+    1,
+    100,
+    "P3",
+    "Ha Tran"
+  ],
+  [
+    "NJM-216228",
+    "[MSSQL][Backup][FCI] Moving the SQL Server FCI role to another node during a backup fails the job with a generic \"Internal error\", and the database is not retried",
+    "P3",
+    "regression",
+    "Open",
+    3,
+    1,
+    100,
+    "P3",
+    "Ha Tran"
+  ],
+  [
+    "NJM-215560",
+    "[MSSQL][Backup][AAG] Availability group failover during a backup fails the database with generic error18 \"Generic source disk failure\" and the retry starts only after 15 minutes",
+    "P3",
+    "regression",
+    "Open",
+    4,
+    2,
+    100,
+    "P3",
+    "Ha Tran"
+  ],
+  [
+    "NJM-215557",
+    "[MSSQL][Recovery][Transaction mark] Non-ASCII characters in a transaction mark name are shown as \"�\" in the \"Select a transaction\" dialog",
+    "P3",
+    "regression",
+    "Open",
+    4,
+    2,
+    100,
+    "P3",
+    "Ha Tran"
+  ],
+  [
+    "NJM-215553",
+    "[MSSQL][Recovery][Transaction mark] Recovery restores to the first mark with the same name instead of the selected mark (duplicate or case-only different names); the job reports Successful",
+    "P2",
+    "regression",
+    "Open",
+    4,
+    3,
+    100,
+    "P2",
+    "Ha Tran"
+  ],
+  [
+    "NJM-215382",
+    "[MSSQL][Backup Copy] Source repository unavailable: the object error shows \"BackupCopyEnforceEarlyPreconditions: PATH_NOT_EXIST (BackupDiscoveryServiceException)\" instead of a readable source-unavailable message",
+    "P3",
+    "regression",
+    "Open",
+    5,
+    1,
+    100,
+    "P3",
+    "Ha Tran"
+  ],
+  [
+    "NJM-214959",
+    "[MSSQL][Inventory] Item details – General information shows the hostname/IP under the label \"Display name\" instead of \"Hostname or IP\"",
+    "P3",
+    "regression",
+    "Open",
+    5,
+    2,
+    100,
+    "P3",
+    "Ha Tran"
+  ],
+  [
+    "NJM-214947",
+    "[MSSQL][Backup] Log/Differential backup with no valid Full is silently run as a Full instead of failing with alarm sql3",
+    "P3",
+    "regression",
+    "Open",
+    5,
+    1,
+    100,
+    "P3",
+    "Ha Tran"
+  ],
+  [
+    "NJM-214946",
+    "[MSSQL][Backup] Log backup of a SIMPLE-model database raises alarm sql3 and, in addition, a duplicate error18 \"An internal error has occurred\" with the same reason",
+    "P3",
+    "regression",
+    "Open",
+    5,
+    2,
+    100,
+    "P3",
+    "Ha Tran"
+  ],
+  [
+    "NJM-214918",
+    "[MSSQL][Recovery] Saving a recovery job with an unavailable recovery method does not mark Step 2 with an error icon",
+    "P3",
+    "regression",
+    "Open",
+    5,
+    2,
+    100,
+    "P3",
+    "Ha Tran"
+  ],
+  [
+    "NJM-214897",
+    "[MSSQL][Recovery] A later recovery point cannot be applied to a database restored in STANDBY (or NORECOVERY) state: job fails with \"target database already exists\"",
+    "P3",
+    "regression",
+    "Open",
+    5,
+    2,
+    100,
+    "P3",
+    "Ha Tran"
+  ],
+  [
+    "NJM-214880",
+    "[MSSQL][Retention] An expired Differential is never deleted when a newer Differential follows it",
+    "P3",
+    "regression",
+    "Open",
+    5,
+    1,
+    100,
+    "P3",
+    "Ha Tran"
+  ],
+  [
+    "NJM-214825",
+    "[MSSQL][Recovery] Point-in-time slider range and time input are shown in UTC instead of the recovery point time zone",
+    "P3",
+    "regression",
+    "Open",
+    6,
+    1,
+    100,
+    "P3",
+    "Ha Tran"
+  ],
+  [
     "NJM-214257",
     "[MSSQL][Recovery] Recovery does not fail at start with alarm sql5 when Shared Memory is disabled on the target SQL Server instance; it waits ~15 min, fails with \"Proxy transporter connection problem\" (error18) and is retried automatically",
     "P3",
     "regression",
     "Open",
-    3,
+    10,
     2,
     100,
     "P3",
@@ -121,7 +277,7 @@ const BUGS = [
     "P3",
     "regression",
     "Open",
-    3,
+    10,
     1,
     100,
     "P3",
@@ -133,32 +289,8 @@ const BUGS = [
     "P3",
     "regression",
     "Open",
-    4,
+    11,
     5,
-    100,
-    "P3",
-    "Ha Tran"
-  ],
-  [
-    "NJM-212761",
-    "[MSSQL][Recovery] Saving a job whose saved recovery method is no longer available silently returns to Step 2 – nothing is highlighted and Step 2 is drawn broken",
-    "P3",
-    "regression",
-    "Open",
-    5,
-    1,
-    100,
-    "P3",
-    "Ha Tran"
-  ],
-  [
-    "NJM-212596",
-    "[MSSQL][Recovery] Point-in-time track draws the unavailable segment in blue instead of light grey",
-    "P3",
-    "regression",
-    "Open",
-    5,
-    6,
     100,
     "P3",
     "Ha Tran"
@@ -169,35 +301,11 @@ const BUGS = [
     "P3",
     "regression",
     "Open",
-    9,
+    16,
     1,
     100,
     "P3",
-    "Ha Tran"
-  ],
-  [
-    "NJM-211248",
-    "[MSSQL] \"Remove host and uninstall transporter\" uninstalls the transporter only on the added host; it keeps running on the other AG member host",
-    "P3",
-    "regression",
-    "Open",
-    9,
-    1,
-    100,
-    "P3",
-    "Ha Tran"
-  ],
-  [
-    "NJM-211222",
-    "[MSSQL][Backup] Losing the repository near the end of a run is reported as \"Corrupted backup object disk\" and the job is not retried",
-    "P3",
-    "regression",
-    "Open",
-    9,
-    1,
-    100,
-    "P3",
-    "Ha Tran"
+    "Kien Nguyen"
   ],
   [
     "NJM-211221",
@@ -205,7 +313,7 @@ const BUGS = [
     "P3",
     "regression",
     "Open",
-    9,
+    16,
     1,
     100,
     "P3",
@@ -217,7 +325,7 @@ const BUGS = [
     "P3",
     "regression",
     "Open",
-    10,
+    17,
     0,
     100,
     "P3",
@@ -229,7 +337,7 @@ const BUGS = [
     "P3",
     "regression",
     "Open",
-    11,
+    18,
     1,
     100,
     "P3",
@@ -241,8 +349,8 @@ const BUGS = [
     "P3",
     "regression",
     "Open",
-    11,
-    2,
+    18,
+    3,
     100,
     "P3",
     "Ha Tran"
@@ -253,7 +361,7 @@ const BUGS = [
     "P3",
     "regression",
     "Open",
-    11,
+    18,
     1,
     100,
     "P3",
@@ -265,7 +373,7 @@ const BUGS = [
     "P3",
     "regression",
     "Open",
-    12,
+    19,
     1,
     100,
     "P3",
@@ -277,11 +385,11 @@ const BUGS = [
     "P2",
     "regression",
     "Reopened",
-    12,
+    19,
     2,
     100,
     "P2",
-    "Andy Du"
+    "Ha Tran"
   ],
   [
     "NJM-47845",
@@ -289,7 +397,7 @@ const BUGS = [
     "P3",
     "regression",
     "Reopened",
-    1725,
+    1732,
     0,
     21,
     "P3",
@@ -301,7 +409,7 @@ const BUGS = [
     "P3",
     "regression",
     "Reopened",
-    1892,
+    1899,
     2,
     56,
     "P3",
@@ -313,7 +421,7 @@ const BUGS = [
     "P3",
     "regression",
     "Reopened",
-    2420,
+    2427,
     1,
     56,
     "P3",
@@ -325,7 +433,7 @@ const BUGS = [
     "P3",
     "regression",
     "Reopened",
-    2711,
+    2718,
     0,
     21,
     "P3",
@@ -337,7 +445,7 @@ const BUGS = [
     "P3",
     "regression",
     "Reopened",
-    2790,
+    2797,
     0,
     21,
     "P3",
@@ -431,11 +539,11 @@ function renderBug(product){
   </div>
 
     <div class="kpis">
-    ${kpi("Open bugs","20","","▲ 3 vs last week","up",true)}
+    ${kpi("Open bugs","29","","▲ 9 vs last week","up",true)}
     ${kpi("Open P1","0","","","flat",true)}
-    ${kpi("Open P2","1","","▼ 2 vs last week","down",true)}
-    ${kpi("New","6","","▼ 6 vs last week","down")}
-    ${kpi("Resolved","3","","","flat")}
+    ${kpi("Open P2","2","","▲ 1 vs last week","up",true)}
+    ${kpi("New","14","","▲ 8 vs last week","up")}
+    ${kpi("Resolved","5","","▲ 2 vs last week","down")}
   </div>
 
   <h2 class="sec">Bugs by stage over time — last 4 weeks</h2>
@@ -483,7 +591,7 @@ function renderBug(product){
 
 function render(){
   $("#ttl").textContent=`Bug Report — ${PRODUCT}`;
-  $("#meta").textContent=`Reporting week W46 (9 Nov–15 Nov 2026) · assignee: all · live data`;
+  $("#meta").textContent=`Reporting week W47 (16 Nov–22 Nov 2026) · assignee: all · live data`;
   $("#content").innerHTML=renderBug(PRODUCT);
   document.querySelectorAll("#bugTabs button").forEach(b=>b.onclick=()=>{bugFilter=b.dataset.f; currentPage=1; render();});
   document.querySelectorAll("#bugTable th").forEach(th=>th.onclick=()=>{const k=th.dataset.k; if(!k) return; if(sortKey===k){sortDir*=-1;}else{sortKey=k;sortDir=(k==='weight'||k==='age'||k==='linked')?-1:1;} currentPage=1; render();});
